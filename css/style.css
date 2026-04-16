@@ -1,0 +1,189 @@
+/* --- Variables & Base --- */
+:root {
+  --brand-purple: #740074; /* Exact purple from the ESL design */
+  --bg-gray: #d0d0d0; /* The distinct gray background */
+  --card-radius: 12px;
+  --text-gray: #555555;
+  --cta-bg: #cbc3e3; /* Light purple banner background */
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg-app-gray {
+  background-color: var(--bg-gray);
+}
+
+/* Adjusting container width to match the padded look in the design */
+.custom-container {
+  max-width: 1100px;
+}
+
+/* --- Navbar --- */
+.navbar {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-link {
+  color: var(--text-gray);
+  font-size: 0.9rem;
+  padding: 0.4rem 0.6rem !important;
+  margin: 0 0.2rem;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--brand-purple);
+}
+
+/* Active Link Formatting */
+.active-link {
+  color: #000 !important;
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  .active-link::after {
+    content: "";
+    position: absolute;
+    bottom: -8px; /* Drops the line exactly to the bottom of the nav */
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background-color: var(--brand-purple);
+  }
+}
+
+/* Mobile Nav Adjustments */
+@media (max-width: 991px) {
+  .active-link {
+    border-bottom: 2px solid var(--brand-purple);
+    display: inline-block;
+  }
+  .navbar-nav {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+  }
+}
+
+.btn-brand-purple {
+  background-color: var(--brand-purple);
+  color: #fff;
+  font-size: 0.9rem;
+  border: 1px solid var(--brand-purple);
+}
+
+.btn-brand-purple:hover {
+  background-color: #570057;
+  color: #fff;
+}
+
+/* --- Hero Section --- */
+.hero-box {
+  border-radius: 8px; /* Slight rounding */
+}
+
+.hero-content {
+  max-width: 55%;
+  min-height: 100px;
+  position: relative;
+}
+
+.hero-box h1 {
+  font-size: 2.2rem;
+  letter-spacing: -0.5px;
+}
+.mobile-hero-deco {
+  z-index: 1;
+  max-width: 45%;
+}
+
+.hero-decoration {
+  width: 30%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top right;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+  .hero-box {
+    height: 220px; /* The exact slim height from your reference */
+  }
+  .hero-content {
+    width: 100%;
+    padding-top: 3rem !important; /* Make room for the mobile plant deco */
+  }
+  .mobile-hero-deco {
+    width: 120px;
+    opacity: 0.9;
+    border-bottom-left-radius: 100%; /* Simulates the cut-off leaf look */
+  }
+}
+
+/* --- Section Titles & Underlines --- */
+.underline-brand {
+  border-bottom: 3px solid var(--brand-purple);
+  padding-bottom: 2px;
+}
+
+.object-position-top {
+  object-position: top;
+}
+
+/* --- Blog Cards --- */
+.blog-card {
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.card-title {
+  line-height: 1.4;
+}
+
+.card-meta {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #777;
+}
+
+.card-meta span:first-child {
+  letter-spacing: 0.5px;
+}
+
+/* --- CTA Banner --- */
+.cta-box {
+  background-color: var(--cta-bg);
+  /* border-radius: var(--card-radius); */
+  border-radius: 24px;
+}
+
+.cta-img-wrapper {
+  width: 25%;
+  min-width: 200px;
+}
+
+.cta-content {
+  width: 75%;
+}
+
+@media (max-width: 767px) {
+  .cta-content {
+    width: 100%;
+  }
+}
+
+.btn-cta {
+  background-color: transparent;
+  color: var(--brand-purple);
+  border: 1px solid var(--brand-purple);
+  font-size: 0.85rem;
+  background-color: #fff;
+  font-weight: 500;
+}
